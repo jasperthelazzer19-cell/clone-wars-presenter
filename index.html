@@ -18,7 +18,10 @@ body{background:var(--space);color:var(--y);font-family:var(--f);font-weight:700
 .row{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:20px}
 .card{all:unset;cursor:pointer;border:1px solid rgba(255,232,31,.35);border-radius:6px;padding:16px;min-height:120px;display:flex;flex-direction:column;justify-content:flex-end;position:relative;overflow:hidden;background:rgba(0,0,0,.5);transition:border-color .2s,transform .2s}
 .card:hover{border-color:var(--y);transform:translateY(-3px)}
-.card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.35}
+.card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.45}
+.still{width:100%;max-height:72vh;object-fit:cover;border-radius:4px;display:block}
+.bg{position:absolute;inset:0;background-size:cover;background-position:center;opacity:.25}
+.q{position:relative}
 .card .n{position:relative;font-size:14px;letter-spacing:.15em}
 .card h2{position:relative;margin:4px 0 0;font-size:22px;text-transform:uppercase;line-height:1.15}
 .card .k{position:relative;font-size:14px;color:var(--b);margin-top:4px}
@@ -61,33 +64,33 @@ const S=[
   b:["3 clones vs. a droid army","\"Your helmets, remove them\": sees each clone as a person","\"Left behind no one will be\"","Clones fight harder for a leader who values them"]},
  {t:"My Lai", k:"Vietnam · March 16, 1968", vid:"mylai",
   b:["US soldiers kill 500+ unarmed villagers","Their defense: \"just following orders\"","Pilot Hugh Thompson lands between troops and villagers","Army covers it up for over a year","Thompson treated as a traitor, honored decades later"]},
- {t:"Comparing Them", k:"Obedience vs. conscience", solo:true,
+ {t:"Comparing Them", k:"Obedience vs. conscience", solo:true, img:"compare",
   b:["Yoda: loyalty earned, not demanded","Krell: blind obedience → clones kill clones","My Lai: the same choice, in real life","Thompson = the 501st: refuse an unlawful order","Nuremberg + Article 92: only lawful orders","Clones could refuse Krell, not Order 66 (the chip)"]},
- {part:"Part 2 · The big question", t:"How did the Republic fall, and could the US fall the same way?", question:true},
- {t:"Palpatine & the Failed Checks", k:"How the Republic fell", solo:true,
+ {part:"Part 2 · The big question", t:"How did the Republic fall, and could the US fall the same way?", question:true, img:"question"},
+ {t:"Palpatine & the Failed Checks", k:"How the Republic fell", solo:true, img:"palpatine",
   b:["Senator → Chancellor after the Naboo crisis","Secretly runs both sides of the war","Gets emergency powers, never gives them back","Stays past his term limit","Banks put under his control","Senate votes yes · Jedi cover up · clones chipped","Every check failed, legally"]},
- {t:"The US: Vulnerable or Protected?", k:"Click 2–3 events", frame:"timeline.html#skip", wide:true,
+ {t:"The US: Vulnerable or Protected?", k:"Click 2–3 events", frame:"timeline.html#skip", wide:true, img:"us",
   b:["Same moves: Patriot Act, emergency tariffs, Iran strikes","Checks held: Section 215 expired 2020","Supreme Court struck down the tariffs 6–3 (Feb 2026)","US v. Nixon 8–0 · FDR court plan failed","Weak spots: Citizens United, presidential immunity"]},
- {t:"Quotes", k:"Spin, then click the quote", frame:"quotes.html", wide:true,
+ {t:"Quotes", k:"Spin, then click the quote", frame:"quotes.html", wide:true, img:"quotes",
   b:["Lands on: \"Disobedience is a demand for change\"","MLK: \"moral responsibility to disobey unjust laws\"","Ties back to Thompson and the 501st"]},
- {t:"The Answer", k:"So this is how liberty dies…", frame:"timeline.html#final", wide:true,
+ {t:"The Answer", k:"So this is how liberty dies…", frame:"timeline.html#final", wide:true, img:"answer",
   b:["Republic fell slowly and legally","US has taken some of the same steps","Courts, free press, term limits, soldiers who can refuse","Clones had no choice. Americans still do.","We have to use it"]}
 ];
 const rows=document.getElementById("rows");let cur=0,row;
 S.forEach((s,i)=>{
   if(s.part){const p=document.createElement("div");p.className="part";p.textContent=s.part;rows.appendChild(p);row=document.createElement("div");row.className="row";rows.appendChild(row);}
   const c=document.createElement("button");c.className="card";
-  c.innerHTML=(s.vid?`<img src="t/${s.vid}.jpg" alt="">`:"")+`<span class="n">${String(i+1).padStart(2,"0")}</span><h2>${s.question?"The Question":s.t}</h2>${s.k?`<span class="k">${s.k}</span>`:""}`;
+  c.innerHTML=((s.vid||s.img)?`<img src="t/${s.vid||s.img}.jpg" alt="">`:"")+`<span class="n">${String(i+1).padStart(2,"0")}</span><h2>${s.question?"The Question":s.t}</h2>${s.k?`<span class="k">${s.k}</span>`:""}`;
   c.onclick=()=>show(i);row.appendChild(c);
 });
 const slide=document.getElementById("slide"),body=document.getElementById("body");
 function show(i){
   cur=i;const s=S[i];slide.classList.add("on");document.getElementById("pos").textContent=`${i+1} / ${S.length}`;
   const side=s.b?`<div class="side"><h2>${s.t}</h2>${s.k?`<div class="k">${s.k}</div>`:""}<ul>${s.b.map(x=>`<li>${x}</li>`).join("")}</ul></div>`:"";
-  if(s.question){body.className="body solo";body.innerHTML=`<div class="q"><h2>${s.t}</h2></div>`;}
+  if(s.question){body.className="body solo";body.innerHTML=`<div class="bg" style="background-image:url(t/${s.img}.jpg)"></div><div class="q"><h2>${s.t}</h2></div>`;}
   else if(s.vid){body.className="body";body.innerHTML=`<div class="media"><video src="v/${s.vid}.mp4" controls playsinline preload="auto"></video></div>${side}`;}
   else if(s.frame){body.className="body wide";body.innerHTML=`<div class="media"><iframe src="${s.frame}"></iframe></div>${side}`;}
-  else{body.className="body solo";body.innerHTML=side;}
+  else{body.className="body";body.innerHTML=`<div class="media"><img class="still" src="t/${s.img}.jpg" alt=""></div>${side}`;}
 }
 function home(){body.innerHTML="";slide.classList.remove("on");}
 document.getElementById("home").onclick=home;
