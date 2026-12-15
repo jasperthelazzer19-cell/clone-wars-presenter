@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How the Republic Fell · Timeline</title>
+<meta name="description" content="A clickable timeline: how the Galactic Republic fell in The Clone Wars, and the moments in US history that match.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=News+Cycle:wght@400;700&family=Oxanium:wght@500;700;800&family=Exo+2:ital,wght@0,400;0,600;1,400&display=swap">
+<style>
+:root{
+  --space:#030305; --ink:#e7e7e9; --dim:#8c8d94; --line:rgba(255,255,255,.16); --accent:#ffe81f;
+  --display:"Oxanium","Arial Narrow",sans-serif; --body:"Exo 2",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--space);color:var(--ink);font-family:var(--body);overflow-x:hidden}
+#stars{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block}
+.page{position:relative;z-index:1;min-height:100%;display:flex;flex-direction:column;
+  padding:max(24px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left))}
+#intro{position:fixed;inset:0;z-index:5;display:grid;place-items:center;background:var(--space);cursor:pointer;transition:opacity 1s ease}
+#intro p{color:#8fb4e8;font-size:clamp(20px,3vw,30px);max-width:24ch;line-height:1.4;margin:0;padding:0 24px;opacity:0;animation:introIn 1.6s ease .3s forwards}
+#intro small{position:absolute;bottom:28px;left:0;right:0;text-align:center;color:var(--dim);font-size:12px;letter-spacing:.2em;text-transform:uppercase}
+#intro.gone{opacity:0;pointer-events:none}
+@keyframes introIn{to{opacity:1}}
+.top{flex:1;display:flex;flex-direction:column;justify-content:center;transition:flex .5s ease}
+.page.open .top{flex:0}
+header{text-align:center;margin:0 auto}
+h1{font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:clamp(30px,5vw,56px);line-height:1;margin:0;letter-spacing:.06em}
+.how{margin-top:12px;font-size:14px;color:var(--dim)}
+.track-wrap{margin:44px auto 0;width:100%;max-width:1150px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.track{position:relative;min-width:880px;height:120px;padding:0 40px}
+.track::before{content:"";position:absolute;left:40px;right:40px;top:31px;height:1px;background:var(--line)}
+.nodes{position:relative;display:flex;justify-content:space-between;height:100%}
+.node{all:unset;cursor:pointer;position:relative;width:104px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px}
+.dot{margin-top:24px;width:15px;height:15px;border-radius:50%;background:var(--space);border:1.5px solid var(--ink);transition:transform .2s,background .2s}
+.node:hover .dot{transform:scale(1.25)}
+.node[aria-selected="true"] .dot{background:var(--accent);border-color:var(--accent);transform:scale(1.25)}
+.node:focus-visible{outline:none}
+.node:focus-visible .lbl{text-decoration:underline;text-underline-offset:4px}
+.lbl{font-size:14px;line-height:1.25;color:var(--dim)}
+.node:hover .lbl,.node[aria-selected="true"] .lbl{color:var(--ink)}
+.panel{margin:20px auto 0;width:100%;max-width:880px;border-top:1px solid var(--line);padding-top:28px}
+.panel[hidden]{display:none}
+.panel h2{font-family:var(--display);font-weight:700;text-transform:uppercase;letter-spacing:.05em;font-size:clamp(22px,3vw,30px);margin:0 0 4px}
+.panel .when{display:block;color:var(--dim);font-size:14px;margin:0 0 24px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:36px}
+.side{min-width:0}
+.side h3,.check b{display:block;font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin:0 0 10px}
+.side p,.side li{font-size:16.5px;line-height:1.6;margin:0}
+.side ul{margin:0;padding-left:18px;display:grid;gap:8px}
+.check{margin-top:28px;padding-top:20px;border-top:1px solid var(--line)}
+.check p{margin:0;font-size:16.5px;line-height:1.6}
+.clip{display:inline-block;margin-top:20px;color:var(--ink);font-size:15px;text-decoration:underline;text-underline-offset:4px}
+.navrow{display:flex;justify-content:space-between;margin-top:30px;gap:10px}
+.navrow button{all:unset;cursor:pointer;font-size:14px;color:var(--dim)}
+.navrow button:hover,.navrow button:focus-visible{color:var(--ink)}
+.navrow button[disabled]{visibility:hidden}
+.final blockquote{font-size:clamp(20px,2.4vw,26px);margin:0 0 20px;line-height:1.4}
+.final blockquote span{display:block;margin-top:8px;font-size:14px;font-style:normal;color:var(--dim)}
+.final p{font-size:16.5px;line-height:1.65;margin:0 0 14px}
+footer{margin-top:auto;padding-top:40px;text-align:center;color:var(--dim);font-size:12.5px}
+footer a{color:var(--dim)}
+.fade{animation:panelIn .4s ease}
+@keyframes panelIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (max-width:760px){.split{grid-template-columns:1fr;gap:24px}}
+@media (prefers-reduced-motion:reduce){.fade,#intro p{animation:none;opacity:1}}
+
+.grain{position:fixed;inset:-50%;z-index:2;pointer-events:none;opacity:.07;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation:grain 1.2s steps(6) infinite}
+@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-3%)}60%{transform:translate(-2%,-1%)}80%{transform:translate(3%,3%)}100%{transform:translate(0,0)}}
+.vignette{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.65) 100%)}
+/* entrance */
+h1{opacity:0}
+.page.go h1{animation:recede 2.2s cubic-bezier(.16,.84,.24,1) forwards}
+@keyframes recede{0%{opacity:0;transform:scale(2.6);letter-spacing:.5em;filter:blur(6px)}35%{opacity:1;filter:blur(0)}100%{opacity:1;transform:scale(1);letter-spacing:.06em}}
+.how{opacity:0}
+.page.go .how{animation:fadeUp .8s ease 1.9s forwards}
+.track::before{transform:scaleX(0);transform-origin:left}
+.page.go .track::before{animation:draw 1.4s cubic-bezier(.65,0,.35,1) 1.4s forwards}
+@keyframes draw{to{transform:scaleX(1)}}
+.progress{position:absolute;left:40px;top:31px;height:1px;width:0;background:var(--accent);box-shadow:0 0 8px rgba(255,232,31,.5);transition:width .9s cubic-bezier(.65,0,.35,1);z-index:0}
+.node{opacity:0}
+.page.go .node{animation:fadeUp .6s ease forwards;animation-delay:calc(1.7s + var(--i) * .11s)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.node[aria-selected="true"] .dot{animation:ring 1.6s ease-out infinite}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(255,232,31,.45)}100%{box-shadow:0 0 0 14px rgba(255,232,31,0)}}
+.fade > *{opacity:0;animation:fadeUp .55s ease forwards}
+.fade > *:nth-child(1){animation-delay:0s}.fade > *:nth-child(2){animation-delay:.08s}.fade > *:nth-child(3){animation-delay:.18s}
+.fade > *:nth-child(4){animation-delay:.28s}.fade > *:nth-child(5){animation-delay:.36s}.fade > *:nth-child(6){animation-delay:.44s}
+.split .side{opacity:0;animation:fadeUp .6s ease forwards}
+.split .side:nth-child(2){animation-delay:.12s}
+.fade{animation:none}
+#intro p{transition:opacity .6s ease, transform 1.2s ease}
+#intro.leaving p{opacity:0;transform:scale(.96)}
+@media (prefers-reduced-motion:reduce){h1,.how,.node,.fade > *,.split .side{opacity:1!important;animation:none!important}.track::before{transform:none;animation:none}.grain{animation:none}}
+
+/* Star Wars opening-crawl palette: crawl/logo yellow #FFE81F, "A long time ago" blue #4BD5EE, News Gothic-style type */
+:root{--ink:#ffe81f;--dim:#ffe81f;--line:rgba(255,232,31,.28);--accent:#ffe81f;
+  --display:"News Cycle","News Gothic MT","Franklin Gothic Medium","Arial Narrow",sans-serif;--body:"News Cycle","News Gothic MT","Franklin Gothic Medium","Arial Narrow",sans-serif}
+body{color:var(--ink)}
+h1{font-weight:700;color:transparent;-webkit-text-stroke:1.6px #ffe81f;letter-spacing:.08em}
+@supports not (-webkit-text-stroke:1px #000){h1{color:#ffe81f}}
+#intro p{color:#4bd5ee;font-family:var(--body);font-weight:400}
+
+/* crawl-accurate pass: heavy News Gothic weight, filled yellow titles, bigger + crisper text */
+body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;font-weight:700}
+h1{color:#ffe81f;-webkit-text-stroke:0;font-weight:700;font-size:clamp(38px,6vw,72px);letter-spacing:.06em}
+.how,.sub{font-size:18px;font-weight:700}
+.lbl{font-size:16px;font-weight:700}
+.panel h2{font-size:clamp(26px,3.4vw,36px)}
+.panel .when{font-size:16px}
+.side h3,.check b,.echo .lab{font-size:14px;font-weight:700}
+.side p,.side li,.check p,.final p{font-size:19px;line-height:1.55;font-weight:700}
+.final blockquote{font-size:clamp(23px,2.8vw,30px)}
+.clip,.navrow button{font-size:16px;font-weight:700}
+.ep{font-size:15px;font-weight:700}
+.cw{font-size:clamp(26px,3.8vw,40px);font-weight:700}
+.echo q{font-size:clamp(21px,2.4vw,26px);font-style:normal;font-weight:700}
+.echo .who{font-size:16px;font-weight:700}
+.controls .spin,.tap{font-size:15px;font-weight:700}
+#intro p{font-size:clamp(26px,3.8vw,40px)}
+.page{zoom:1.12}
+@media (max-width:700px){.page{zoom:1}}
+.panel{border-top:0}
+.check{border-top:0}
+em,i,blockquote{font-style:normal}
+</style>
+</head>
+<body>
+<canvas id="stars" aria-hidden="true"></canvas>
+
+
+<div id="intro" role="button" tabindex="0" aria-label="Skip intro">
+  <p>A long time ago, a Republic didn't lose a war. It voted itself into an Empire&hellip;</p>
+  <small>Click to begin</small>
+</div>
+
+<div class="page">
+  <div class="top"><header>
+    <h1>How the Republic Fell</h1>
+    <div class="how">Click an event on the line</div>
+  </header>
+
+  <div class="track-wrap"><div class="track"><div class="progress" id="prog"></div><div class="nodes" id="nodes" role="tablist" aria-label="Timeline events"></div></div></div></div>
+
+  <section class="panel" id="panel" role="tabpanel" aria-live="polite" hidden></section>
+
+  <footer>USG&amp;E Final Project · Star Wars: The Clone Wars vs. the US Government · <a href="#" id="replay">Replay intro</a></footer>
+</div>
+
+<script>
+const D = "https://drive.google.com/file/d/";
+const EVENTS = [
+  { short:"Money finances war", yr:"32–19 BBY", title:"Money Finances War", when:"Clone Wars: 32–19 BBY · US: 1934–2010",
+    gal:`<p>The Trade Federation has an army of droids and a seat in the Senate. They initiate the conflict. The Banking Clan provides the financing. In Season 6, Episode 7, of The Clone Wars, the Senate votes to put the banks under the Chancellor's control.</p>`,
+    us:`<ul><li><b>1934–36:</b> the Nye Committee of the Senate looks into "merchants of death," including bankers and manufacturers of armaments, who profited from World War I.</li><li><b>1961:</b> President Eisenhower warns the nation about the "military-industrial complex."</li><li><b>2010:</b> in the Citizens United decision, the Supreme Court permits corporations to spend unlimited sums of money to influence elections.</li></ul>`,
+   check:`Congress controls the budget, so no president can pay for a war alone. But since 2010, that check has gotten weaker: money now flows into the campaigns of the same people who vote on spending.` },
+  { short:"Emergency powers", yr:"22 BBY", title:"Granting the Government “Temporary” Emergency Powers", when:"Clone Wars: 22 BBY · US: 2001–2020",
+    gal:`<p>In Attack of the Clones the Senate gives Chancellor Palpatine the authority to raise an army to deal with the crisis. He says he'll give up the power once the emergency is over. He doesn't.</p>`,
+    us:`<p>Less than two months after the 9/11 attacks, Congress passes the <b>USA PATRIOT Act</b>, expanding the government's authority to conduct surveillance. These provisions have been reauthorized many times since then, until Section 215 expired in March 2020.</p>`,
+   check:`Sunset clauses. Some Patriot Act powers, including the Section 215 phone-records program, expired in March 2020 when Congress let them lapse. Palpatine's powers had no expiration date.` },
+  { short:"The truth is suppressed", yr:"22–19 BBY", title:"The Truth Is Suppressed", when:"Clone Wars: 22–19 BBY · US: 1968–2005",
+    gal:`<p>In Season 6, Episode 10, "The Lost One," the Jedi learn Count Dooku has control of their clone army. They don't tell anyone. Clone Fives had already discovered there is a control chip in every clone. No one believed him.</p>`,
+    us:`<ul><li><b>1968–69:</b> the Army covers up the massacre of the villagers of My Lai for over a year.</li><li><b>1971:</b> the public is misled by the government on the situation in Vietnam, as revealed in the Pentagon Papers.</li><li><b>2005:</b> the New York Times exposes the NSA's warrantless wiretapping of Americans after 9/11.</li></ul>`,
+   check:`A free press. In New York Times v. United States (1971), the Supreme Court let newspapers publish the Pentagon Papers. Nobody in the Republic published the truth.`,
+   clip:["Watch: the Jedi cover-up","1Jg_pMs6J_eUg_N5jMek7hDEngcnMU2P8"] },
+  { short:"Getting around the legislature", yr:"22–19 BBY", title:"Getting Around the Legislature", when:"Clone Wars: 22–19 BBY · US: 2019–2025",
+    gal:`<p>During the Clone Wars, the Senate gives Palpatine more and more authority, eventually to the point they no longer question what he wants to do. By the time of Revenge of the Sith, the Senate agrees to anything he proposes.</p>`,
+    us:`<ul><li><b>2019:</b> Congress refuses to fund a border wall, so President Trump declares a national emergency to obtain the money to build it.</li><li><b>2025:</b> the President imposes widespread tariffs using his emergency powers.</li><li><b>June 2025:</b> the US attacks Iran without authorization from Congress.</li></ul>` },
+  { short:"Overstaying welcome", yr:"32–19 BBY", title:"Overstaying Welcome", when:"Clone Wars: 32–19 BBY · US: 1932–2021",
+    gal:`<p>During the Clone Wars, Palpatine remains Chancellor well beyond the end of his term, claiming he can't step down until the war is over.</p>`,
+    us:`<ul><li><b>1932–1944:</b> Franklin D. Roosevelt was elected to, and served, four terms as President.</li><li><b>January 6, 2021:</b> a mob stormed the Capitol in an attempt to prevent Congress from counting the electoral votes.</li></ul>` },
+  { short:"Changing the law", yr:"19 BBY", title:"Changing the Law to Suit One's Purpose", when:"Clone Wars: 19 BBY · US: 1937–2024",
+    gal:`<p>Throughout the Clone Wars, Palpatine gets the Senate to change the law to give him the authority he seeks.</p>`,
+    us:`<ul><li><b>1937:</b> FDR proposed adding as many as 6 justices to the Supreme Court.</li><li><b>1973–74:</b> President Nixon used various government agencies to go after his political opponents. He also refused to turn over the Watergate tapes to investigators.</li><li><b>2024:</b> the Supreme Court, in a 6–3 decision, ruled in Trump v. United States that a President is immune from prosecution for acts done in his official capacity.</li></ul>` },
+  { short:"Soldiers who disobey", yr:"22–19 BBY", title:"Soldiers Who Disobey", when:"Clone Wars: 22–19 BBY · US: 1945–1971",
+    gal:`<p>On Umbara (Season 4, Episodes 7–10), General Krell has members of the 501st turn their weapons on other clones. When the clones realize what they've done, they refuse Krell's orders and arrest him. Eventually, Order 66 is given, and no clone is able to disobey.</p>`,
+    us:`<ul><li><b>1945–46:</b> at the Nuremberg trials, members of the Nazi regime were not exonerated by claiming they were just following orders.</li><li><b>1968:</b> during the My Lai massacre, many soldiers obeyed the order to kill the villagers. Pilot Hugh Thompson landed his helicopter between the soldiers and the villagers to save the villagers' lives.</li><li><b>1971:</b> Lt. William Calley was found guilty of murder, despite claiming he was following orders.</li></ul>`,
+    clip:["Watch: Order 66","1TjVKYN1dvx5d762EeZIQLQTs8lbAL8ha"] },
+  { short:"The Republic is destroyed", yr:"19 BBY", title:"The Republic Is Destroyed to Great Applause", when:"19 BBY", final:true,
+    html:`<blockquote>“So this is how liberty dies… with thunderous applause.” <span>— Padmé Amidala</span></blockquote>
+    <p>Step by step, the Republic was legally disbanded, and each time, the various checks and balances to prevent this from happening, failed.</p>
+    <p><b>Would the same thing be possible in the U.S.?</b> Some of the same actions have already been taken. At this point, the U.S. still has many safeguards in place to prevent this from happening, including an independent judiciary, a free press, and term limits on elected officials. Most importantly, members of the military have the right to disobey an unlawful order. During the Clone Wars, the clones had no such right.</p>` }
+];
+
+const nodes = document.getElementById("nodes"), panel = document.getElementById("panel");
+let cur = -1;
+EVENTS.forEach((e,i)=>{
+  const b = document.createElement("button");
+  b.className="node"; b.setAttribute("role","tab"); b.id="n"+i; b.style.setProperty("--i",i);
+  b.innerHTML = `<span class="dot"></span><span class="lbl">${e.short}</span>`;
+  b.addEventListener("click",()=>select(i));
+  nodes.appendChild(b);
+});
+function select(i){
+  cur = i; const e = EVENTS[i];
+  panel.hidden=false; document.querySelector(".page").classList.add("open");
+  const dot=nodes.children[i].querySelector(".dot"), tr=document.querySelector(".track");
+  const z=parseFloat(getComputedStyle(document.querySelector(".page")).zoom)||1;
+  document.getElementById("prog").style.width=((dot.getBoundingClientRect().left-tr.getBoundingClientRect().left)/z+7.5-40)+"px";
+  [...nodes.children].forEach((n,k)=>{n.setAttribute("aria-selected", k===i); n.tabIndex = k===i?0:-1});
+  
+  const body = e.final ? `<div class="final">${e.html}</div>` : `
+    <div class="split">
+      <div class="side gal"><h3>In the Clone Wars</h3>${e.gal}</div>
+      <div class="side us"><h3>In the United States</h3>${e.us}</div>
+    </div>
+    
+    ${e.clip?`<a class="clip" href="${D+e.clip[1]}/view" target="_blank" rel="noopener">${e.clip[0]} ↗</a>`:""}`;
+  panel.innerHTML = `<div class="fade">
+    <div class="panel-head"><h2>${i+1}. ${e.title}</h2><span class="when">${e.when}</span></div>
+    ${body}
+    <div class="navrow"><button id="prev" ${i===0?"disabled":""}>← Previous</button><button id="next" ${i===EVENTS.length-1?"disabled":""}>Next →</button></div></div>`;
+  document.getElementById("prev").onclick=()=>select(Math.max(0,cur-1));
+  document.getElementById("next").onclick=()=>select(Math.min(EVENTS.length-1,cur+1));
+}
+document.addEventListener("keydown",ev=>{
+  if(!document.getElementById("intro").classList.contains("gone")) return;
+  if(ev.key==="ArrowRight") select(Math.min(EVENTS.length-1,cur+1));
+  if(ev.key==="ArrowLeft" && cur>0) select(cur-1);
+});
+
+/* Intro */
+const intro = document.getElementById("intro");
+function hideIntro(){ if(intro.classList.contains("gone")) return; intro.classList.add("leaving"); setTimeout(()=>{intro.classList.add("gone"); document.querySelector(".page").classList.add("go");},500); }
+intro.addEventListener("click",hideIntro);
+intro.addEventListener("keydown",e=>{ if(e.key==="Enter"||e.key===" ") hideIntro(); });
+document.getElementById("replay").addEventListener("click",e=>{e.preventDefault(); document.querySelector(".page").classList.remove("go"); intro.classList.remove("gone","leaving"); intro.querySelector("p").style.animation="none"; void intro.offsetWidth; intro.querySelector("p").style.animation=""; });
+
+/* Starfield */
+(function(){
+  const c = document.getElementById("stars"), x = c.getContext("2d");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let w,h,stars=[],dpr=Math.min(window.devicePixelRatio||1,2),mx=0,my=0,tx=0,ty=0;
+  addEventListener('mousemove',e=>{tx=e.clientX/innerWidth-.5;ty=e.clientY/innerHeight-.5});
+  function size(){ w=innerWidth; h=innerHeight; c.width=w*dpr; c.height=h*dpr; x.setTransform(dpr,0,0,dpr,0,0);
+    const n=Math.round(w*h/2600); stars=[];
+    for(let i=0;i<n;i++) stars.push({x:Math.random()*w,y:Math.random()*h,z:Math.random()*0.9+0.1,t:Math.random()*6.28,s:Math.random()*0.02+0.005});
+  }
+  function frame(){
+    mx+=(tx-mx)*.04; my+=(ty-my)*.04;
+    x.fillStyle="#030305"; x.fillRect(0,0,w,h);
+    for(const s of stars){
+      if(!reduce){ s.x -= s.z*0.18; if(s.x<0){s.x=w;s.y=Math.random()*h;} s.t+=s.s; }
+      const a = 0.35+0.65*Math.abs(Math.sin(s.t))*s.z;
+      x.fillStyle=`rgba(255,255,255,${a})`;
+      const r = s.z*1.5;
+      x.fillRect(s.x+mx*s.z*14,s.y+my*s.z*14,r,r);
+    }
+    if(!reduce) requestAnimationFrame(frame);
+  }
+  addEventListener("resize",()=>{size(); if(reduce) frame();});
+  size(); frame();
+})();
+</script>
+<script>document.querySelector("h1").addEventListener("animationend",e=>{const h=e.target;h.style.animation="none";h.style.opacity="1";h.style.transform="none";h.style.filter="none";});</script>
+<script>if(location.hash==="#final"){intro.classList.add("gone");document.querySelector(".page").classList.add("go");setTimeout(()=>{select(EVENTS.length-1);setTimeout(()=>{const p=document.querySelector(".panel");if(p)p.scrollIntoView({behavior:"smooth",block:"start"});},400);},600);}else if(location.hash==="#skip"){intro.classList.add("gone");document.querySelector(".page").classList.add("go");}</script>
+</body>
+</html>

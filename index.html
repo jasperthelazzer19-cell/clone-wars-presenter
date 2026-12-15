@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Presenter · Clone Wars Final</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=News+Cycle:wght@400;700&display=swap">
+<style>
+:root{--space:#030305;--y:#ffe81f;--b:#4bd5ee;--f:"News Cycle","News Gothic MT","Arial Narrow",sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--space);color:var(--y);font-family:var(--f);font-weight:700;overflow:hidden}
+#stars{position:fixed;inset:0;width:100%;height:100%;z-index:0}
+#grid{position:relative;z-index:1;height:100%;overflow:auto;padding:48px 36px}
+#grid h1{text-align:center;text-transform:uppercase;letter-spacing:.06em;font-size:clamp(30px,4.5vw,54px);margin:0 0 6px}
+#grid .sub{text-align:center;margin-bottom:36px;font-size:17px}
+.part{font-size:15px;letter-spacing:.2em;color:var(--b);margin:30px 0 14px;text-transform:uppercase}
+.row{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:20px}
+.card{all:unset;cursor:pointer;border:1px solid rgba(255,232,31,.35);border-radius:6px;padding:16px;min-height:120px;display:flex;flex-direction:column;justify-content:flex-end;position:relative;overflow:hidden;background:rgba(0,0,0,.5);transition:border-color .2s,transform .2s}
+.card:hover{border-color:var(--y);transform:translateY(-3px)}
+.card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.35}
+.card .n{position:relative;font-size:14px;letter-spacing:.15em}
+.card h2{position:relative;margin:4px 0 0;font-size:22px;text-transform:uppercase;line-height:1.15}
+.card .k{position:relative;font-size:14px;color:var(--b);margin-top:4px}
+#slide{position:fixed;inset:0;z-index:5;display:none;background:var(--space)}
+#slide.on{display:block}
+.bar{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:14px 22px;z-index:3;font-size:15px}
+.bar button{all:unset;cursor:pointer;padding:6px 12px;border:1px solid rgba(255,232,31,.4);border-radius:4px}
+.bar button:hover{border-color:var(--y)}
+.body{position:absolute;inset:56px 0 0 0;display:flex;gap:36px;padding:10px 40px 30px;align-items:center}
+.body.solo{justify-content:center}
+.media{flex:1.5;min-width:0}
+.media video{width:100%;max-height:72vh;background:#000;border-radius:4px}
+.media iframe{width:100%;height:calc(100vh - 110px);border:0;border-radius:4px;background:var(--space)}
+.side{flex:1;max-width:520px}
+.side h2{font-size:clamp(28px,3.2vw,44px);text-transform:uppercase;letter-spacing:.04em;margin:0 0 6px;line-height:1.05}
+.side .k{color:var(--b);font-size:18px;margin-bottom:18px}
+.side ul{margin:0;padding-left:22px;font-size:clamp(19px,1.7vw,24px);line-height:1.5}
+.side li{margin-bottom:6px}
+.q{text-align:center;max-width:1000px}
+.q h2{font-size:clamp(36px,5vw,68px);text-transform:uppercase;line-height:1.15;margin:0}
+.body.wide .media{flex:3}.body.wide .side{flex:1;max-width:340px}.body.wide .side ul{font-size:18px}
+</style>
+</head>
+<body>
+<canvas id="stars"></canvas>
+<main id="grid">
+  <h1>Presenter</h1>
+  <div class="sub">Click in order · → next · ← back · Esc to this page</div>
+  <div id="rows"></div>
+</main>
+<div id="slide">
+  <div class="bar"><button id="home">☰ All</button><span id="pos"></span><span><button id="prev">←</button> <button id="next">→</button></span></div>
+  <div class="body" id="body"></div>
+</div>
+<script>
+const S=[
+ {part:"Part 1 · Who do soldiers follow, and when should they say no?", t:"Krell", k:"Umbara · Season 4", vid:"krell",
+  b:["Jedi general, takes over the 501st when Anakin is recalled","Treats clones as expendable","Tricks the 501st into firing on the 212th, their own brothers","Clones learn the truth, refuse him, arrest him","\"Blind loyalty\" was his plan"]},
+ {t:"Yoda", k:"\"Ambush\" · Season 1, Episode 1", vid:"yoda",
+  b:["3 clones vs. a droid army","\"Your helmets, remove them\": sees each clone as a person","\"Left behind no one will be\"","Clones fight harder for a leader who values them"]},
+ {t:"My Lai", k:"Vietnam · March 16, 1968", vid:"mylai",
+  b:["US soldiers kill 500+ unarmed villagers","Their defense: \"just following orders\"","Pilot Hugh Thompson lands between troops and villagers","Army covers it up for over a year","Thompson treated as a traitor, honored decades later"]},
+ {t:"Comparing Them", k:"Obedience vs. conscience", solo:true,
+  b:["Yoda: loyalty earned, not demanded","Krell: blind obedience → clones kill clones","My Lai: the same choice, in real life","Thompson = the 501st: refuse an unlawful order","Nuremberg + Article 92: only lawful orders","Clones could refuse Krell, not Order 66 (the chip)"]},
+ {part:"Part 2 · The big question", t:"How did the Republic fall, and could the US fall the same way?", question:true},
+ {t:"Palpatine & the Failed Checks", k:"How the Republic fell", solo:true,
+  b:["Senator → Chancellor after the Naboo crisis","Secretly runs both sides of the war","Gets emergency powers, never gives them back","Stays past his term limit","Banks put under his control","Senate votes yes · Jedi cover up · clones chipped","Every check failed, legally"]},
+ {t:"The US: Vulnerable or Protected?", k:"Click 2–3 events", frame:"timeline.html#skip", wide:true,
+  b:["Same moves: Patriot Act, emergency tariffs, Iran strikes","Checks held: Section 215 expired 2020","Supreme Court struck down the tariffs 6–3 (Feb 2026)","US v. Nixon 8–0 · FDR court plan failed","Weak spots: Citizens United, presidential immunity"]},
+ {t:"Quotes", k:"Spin, then click the quote", frame:"quotes.html", wide:true,
+  b:["Lands on: \"Disobedience is a demand for change\"","MLK: \"moral responsibility to disobey unjust laws\"","Ties back to Thompson and the 501st"]},
+ {t:"The Answer", k:"So this is how liberty dies…", frame:"timeline.html#final", wide:true,
+  b:["Republic fell slowly and legally","US has taken some of the same steps","Courts, free press, term limits, soldiers who can refuse","Clones had no choice. Americans still do.","We have to use it"]}
+];
+const rows=document.getElementById("rows");let cur=0,row;
+S.forEach((s,i)=>{
+  if(s.part){const p=document.createElement("div");p.className="part";p.textContent=s.part;rows.appendChild(p);row=document.createElement("div");row.className="row";rows.appendChild(row);}
+  const c=document.createElement("button");c.className="card";
+  c.innerHTML=(s.vid?`<img src="t/${s.vid}.jpg" alt="">`:"")+`<span class="n">${String(i+1).padStart(2,"0")}</span><h2>${s.question?"The Question":s.t}</h2>${s.k?`<span class="k">${s.k}</span>`:""}`;
+  c.onclick=()=>show(i);row.appendChild(c);
+});
+const slide=document.getElementById("slide"),body=document.getElementById("body");
+function show(i){
+  cur=i;const s=S[i];slide.classList.add("on");document.getElementById("pos").textContent=`${i+1} / ${S.length}`;
+  const side=s.b?`<div class="side"><h2>${s.t}</h2>${s.k?`<div class="k">${s.k}</div>`:""}<ul>${s.b.map(x=>`<li>${x}</li>`).join("")}</ul></div>`:"";
+  if(s.question){body.className="body solo";body.innerHTML=`<div class="q"><h2>${s.t}</h2></div>`;}
+  else if(s.vid){body.className="body";body.innerHTML=`<div class="media"><video src="v/${s.vid}.mp4" controls playsinline preload="auto"></video></div>${side}`;}
+  else if(s.frame){body.className="body wide";body.innerHTML=`<div class="media"><iframe src="${s.frame}"></iframe></div>${side}`;}
+  else{body.className="body solo";body.innerHTML=side;}
+}
+function home(){body.innerHTML="";slide.classList.remove("on");}
+document.getElementById("home").onclick=home;
+document.getElementById("next").onclick=()=>show(Math.min(S.length-1,cur+1));
+document.getElementById("prev").onclick=()=>show(Math.max(0,cur-1));
+addEventListener("keydown",e=>{if(!slide.classList.contains("on"))return;
+  if(e.key==="Escape")home();if(e.key==="ArrowRight")show(Math.min(S.length-1,cur+1));if(e.key==="ArrowLeft")show(Math.max(0,cur-1));});
+(function(){const c=document.getElementById("stars"),x=c.getContext("2d");let w,h,st=[];
+ function size(){w=innerWidth;h=innerHeight;c.width=w;c.height=h;st=[];for(let i=0;i<w*h/2600;i++)st.push({x:Math.random()*w,y:Math.random()*h,z:Math.random()*.9+.1,t:Math.random()*6});}
+ function f(){x.fillStyle="#030305";x.fillRect(0,0,w,h);for(const s of st){s.x-=s.z*.18;if(s.x<0){s.x=w;s.y=Math.random()*h}s.t+=.01;x.fillStyle=`rgba(255,255,255,${.35+.65*Math.abs(Math.sin(s.t))*s.z})`;x.fillRect(s.x,s.y,s.z*1.5,s.z*1.5)}requestAnimationFrame(f)}
+ addEventListener("resize",size);size();f();})();
+</script>
+</body>
+</html>
