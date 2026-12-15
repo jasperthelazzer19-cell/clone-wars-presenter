@@ -257,6 +257,6 @@ document.getElementById("replay").addEventListener("click",e=>{e.preventDefault(
 })();
 </script>
 <script>document.querySelector("h1").addEventListener("animationend",e=>{const h=e.target;h.style.animation="none";h.style.opacity="1";h.style.transform="none";h.style.filter="none";});</script>
-<script>if(location.hash==="#final"){intro.classList.add("gone");document.querySelector(".page").classList.add("go");setTimeout(()=>{select(EVENTS.length-1);setTimeout(()=>{const p=document.querySelector(".panel");if(p)p.scrollIntoView({behavior:"smooth",block:"start"});},400);},600);}else if(location.hash==="#skip"){intro.classList.add("gone");document.querySelector(".page").classList.add("go");}</script>
+<script>if(location.hash==="#final"){document.querySelector(".page").style.zoom=".9";document.querySelector(".top").style.display="none";intro.classList.add("gone");document.querySelector(".page").classList.add("go");setTimeout(()=>{select(EVENTS.length-1);setTimeout(()=>{const p=document.querySelector(".panel");if(p)p.scrollIntoView({behavior:"smooth",block:"start"});},400);},600);}else if(location.hash==="#skip"){intro.classList.add("gone");document.querySelector(".page").classList.add("go");}</script>
 </body>
 </html>
