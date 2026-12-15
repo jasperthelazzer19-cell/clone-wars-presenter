@@ -19,6 +19,7 @@ body{background:var(--space);color:var(--y);font-family:var(--f);font-weight:700
 .card{all:unset;cursor:pointer;border:1px solid rgba(255,232,31,.35);border-radius:6px;padding:16px;min-height:120px;display:flex;flex-direction:column;justify-content:flex-end;position:relative;overflow:hidden;background:rgba(0,0,0,.5);transition:border-color .2s,transform .2s}
 .card:hover{border-color:var(--y);transform:translateY(-3px)}
 .card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.45}
+.pair{display:flex;flex-direction:column;gap:14px}.pair .still{max-height:37vh;object-fit:cover;object-position:center 15%}
 .still{width:100%;max-height:74vh;object-fit:contain;border-radius:4px;display:block}
 .bg{position:absolute;inset:0;background-size:cover;background-position:center;opacity:.25}
 .q{position:relative}
@@ -68,7 +69,7 @@ const S=[
  {t:"Comparing Them", k:"Obedience vs. conscience", solo:true, img:"compare",
   b:["Yoda: loyalty earned, not demanded","Krell: blind obedience → clones kill clones","My Lai: the same choice, in real life","Thompson = the 501st: refuse an unlawful order","Nuremberg + Article 92: only lawful orders","Clones could refuse Krell, not Order 66 (the chip)"]},
  {part:"Part 2 · The big question", t:"How did the Republic fall, and could the US fall the same way?", question:true, img:"question"},
- {t:"Palpatine & the Failed Checks", k:"How the Republic fell", solo:true, img:"palpatine",
+ {t:"Palpatine & the Failed Checks", k:"How the Republic fell", solo:true, img:"palpatine", img2:"podium",
   b:["Senator → Chancellor after the Naboo crisis","Secretly runs both sides of the war","Gets emergency powers, never gives them back","Stays past his term limit","Banks put under his control","Senate votes yes · Jedi cover up · clones chipped","Every check failed, legally"]},
  {t:"The US: Vulnerable or Protected?", k:"Click 2–3 events", frame:"timeline.html#skip", wide:true, img:"us",
   b:["Same moves: Patriot Act, emergency tariffs, Iran strikes","Checks held: Section 215 expired 2020","Supreme Court struck down the tariffs 6–3 (Feb 2026)","US v. Nixon 8–0 · FDR court plan failed","Weak spots: Citizens United, presidential immunity"]},
@@ -92,7 +93,7 @@ function show(i){
   else if(s.vid){body.className="body";body.innerHTML=`<div class="media"><video src="v/${s.vid}.mp4" controls playsinline preload="auto"></video></div>${side}`;}
   else if(s.frame){body.className="body wide";body.innerHTML=`<div class="media"><iframe src="${s.frame}"></iframe></div>${side}`;}
   else if(s.bulletsOnly){body.className="body solo";body.innerHTML=side;}
-  else{body.className="body";body.innerHTML=`<div class="media"><img class="still" src="t/${s.img}.jpg" alt=""></div>${side}`;}
+  else{body.className="body";body.innerHTML=`<div class="media">${s.img2?`<div class="pair"><img class="still" src="t/${s.img}.jpg" alt=""><img class="still" src="t/${s.img2}.jpg" alt=""></div>`:`<img class="still" src="t/${s.img}.jpg" alt="">`}</div>${side}`;}
 }
 function home(){body.innerHTML="";slide.classList.remove("on");}
 document.getElementById("home").onclick=home;
