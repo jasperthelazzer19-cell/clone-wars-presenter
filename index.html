@@ -36,6 +36,7 @@ body{background:var(--space);color:var(--y);font-family:var(--f);font-weight:700
 .media video{width:100%;max-height:72vh;background:#000;border-radius:4px}
 .media iframe{width:100%;height:calc(100vh - 110px);border:0;border-radius:4px;background:var(--space)}
 .side{flex:1;max-width:520px}
+.body.solo .side{max-width:900px}
 .side h2{font-size:clamp(28px,3.2vw,44px);text-transform:uppercase;letter-spacing:.04em;margin:0 0 6px;line-height:1.05}
 .side .k{color:var(--b);font-size:18px;margin-bottom:18px}
 .side ul{margin:0;padding-left:22px;font-size:clamp(19px,1.7vw,24px);line-height:1.5}
@@ -73,7 +74,7 @@ const S=[
   b:["Same moves: Patriot Act, emergency tariffs, Iran strikes","Checks held: Section 215 expired 2020","Supreme Court struck down the tariffs 6–3 (Feb 2026)","US v. Nixon 8–0 · FDR court plan failed","Weak spots: Citizens United, presidential immunity"]},
  {t:"Quotes", k:"Spin, then click the quote", frame:"quotes.html", wide:true, img:"quotes",
   b:["Lands on: \"Disobedience is a demand for change\"","MLK: \"moral responsibility to disobey unjust laws\"","Ties back to Thompson and the 501st"]},
- {t:"The Answer", k:"So this is how liberty dies…", frame:"timeline.html#final", wide:true, img:"answer",
+ {t:"The Answer", k:"“So this is how liberty dies… with thunderous applause.” — Padmé", solo:true, img:"answer", bulletsOnly:true,
   b:["Republic fell slowly and legally","US has taken some of the same steps","Courts, free press, term limits, soldiers who can refuse","Clones had no choice. Americans still do.","We have to use it"]}
 ];
 const rows=document.getElementById("rows");let cur=0,row;
@@ -90,6 +91,7 @@ function show(i){
   if(s.question){body.className="body solo";body.innerHTML=`<div class="bg" style="background-image:url(t/${s.img}.jpg)"></div><div class="q"><h2>${s.t}</h2></div>`;}
   else if(s.vid){body.className="body";body.innerHTML=`<div class="media"><video src="v/${s.vid}.mp4" controls playsinline preload="auto"></video></div>${side}`;}
   else if(s.frame){body.className="body wide";body.innerHTML=`<div class="media"><iframe src="${s.frame}"></iframe></div>${side}`;}
+  else if(s.bulletsOnly){body.className="body solo";body.innerHTML=side;}
   else{body.className="body";body.innerHTML=`<div class="media"><img class="still" src="t/${s.img}.jpg" alt=""></div>${side}`;}
 }
 function home(){body.innerHTML="";slide.classList.remove("on");}
